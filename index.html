@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>集まれピアの森</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-mark">森</span>
+        <span>
+          <strong>集まれピアの森</strong>
+          <small>ピアサポーターがそばにいるオンラインの森</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="メニューを開く" data-menu-toggle>☰</button>
+      <nav class="top-nav" data-nav-menu>
+        <a href="#home" data-nav="home">ホーム</a>
+        <a href="#rooms" data-nav="rooms">部屋</a>
+        <a href="#new-post" data-nav="new-post">投稿</a>
+        <a href="#consultation" data-nav="consultation">相談窓口</a>
+        <a href="#supporter" data-nav="supporter">ピアサポーター</a>
+        <a href="#admin" data-nav="admin">管理</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="safety-ribbon">
+        <strong>今すぐ危ない時は</strong>
+        <span>このサイトではなく、地域の緊急窓口、医療機関、救急、または公的な相談窓口につながってください。</span>
+        <a href="#consultation" data-nav="consultation">相談窓口を見る</a>
+      </section>
+
+      <section class="view active" id="view-home" data-view="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">こころの不調を経験した人たちへ</p>
+            <h1>無理に元気にならなくていい。今のままの言葉を置いていけます。</h1>
+            <p>
+              集まれピアの森は、こころの不調を経験した人たちと、ピアサポーターが、
+              無理なく言葉を置けるオンラインコミュニティです。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#new-post" data-nav="new-post">言葉を置く</a>
+              <a class="button ghost" href="#rules" data-nav="rules">はじめての方へ</a>
+            </div>
+          </div>
+          <aside class="role-panel" aria-label="表示ロール">
+            <h2>デモ用ロール</h2>
+            <p>実装確認用に、権限ごとの画面を切り替えられます。</p>
+            <label>
+              <span>現在のロール</span>
+              <select id="roleSelect">
+                <option value="guest">ゲスト</option>
+                <option value="general">一般ユーザー</option>
+                <option value="peer_supporter">ピアサポーター</option>
+                <option value="admin">運営管理者</option>
+              </select>
+            </label>
+          </aside>
+        </div>
+
+        <div class="section-heading">
+          <h2>3つの部屋</h2>
+          <p>最初は小さく、安全に始めるため、MVPでは3つの部屋に絞ります。</p>
+        </div>
+        <div class="room-grid" id="homeRooms"></div>
+
+        <div class="section-heading">
+          <h2>最近の投稿</h2>
+          <p>投稿者の希望ラベルを見ながら、無理のない距離で読めます。</p>
+        </div>
+        <div class="post-list" id="recentPosts"></div>
+      </section>
+
+      <section class="view" id="view-rules" data-view="rules">
+        <div class="page-title">
+          <p class="eyebrow">はじめての方へ</p>
+          <h1>ここでできること、できないこと</h1>
+        </div>
+        <div class="two-column">
+          <article class="info-block">
+            <h2>できること</h2>
+            <ul>
+              <li>今の気持ちを投稿する</li>
+              <li>同じような経験を持つ人の言葉を読む</li>
+              <li>「読んだよ」と反応する</li>
+              <li>ピアサポーターに話を聞いてもらう</li>
+              <li>役立った工夫や支援情報を共有する</li>
+            </ul>
+          </article>
+          <article class="info-block warning">
+            <h2>できないこと</h2>
+            <ul>
+              <li>医師の診断</li>
+              <li>治療方針の判断</li>
+              <li>薬の飲み方や量の指示</li>
+              <li>緊急時の対応</li>
+              <li>継続的な個別支援</li>
+            </ul>
+          </article>
+        </div>
+        <article class="info-block">
+          <h2>大切なルール</h2>
+          <ul class="rule-list">
+            <li>相手の気持ちを否定しない</li>
+            <li>「こうすべき」と決めつけない</li>
+            <li>診断、治療、薬について断定しない</li>
+            <li>自傷や自殺の具体的な方法を書かない</li>
+            <li>本名、住所、電話番号などの個人情報を書かない</li>
+            <li>つらい投稿を読んだ後、自分も休んでいい</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="view" id="view-rooms" data-view="rooms">
+        <div class="page-title">
+          <p class="eyebrow">部屋</p>
+          <h1>今の自分に合う場所を選ぶ</h1>
+        </div>
+        <div class="room-grid" id="roomsList"></div>
+      </section>
+
+      <section class="view" id="view-room" data-view="room">
+        <div class="room-page-head">
+          <div>
+            <p class="eyebrow" id="roomEyebrow">部屋</p>
+            <h1 id="roomTitle"></h1>
+            <p id="roomDescription"></p>
+          </div>
+          <a class="button primary" href="#new-post" data-nav="new-post">この部屋に投稿</a>
+        </div>
+        <div class="filters" id="postFilters">
+          <button type="button" class="active" data-filter="all">すべて</button>
+          <button type="button" data-filter="no-reply">返信不要</button>
+          <button type="button" data-filter="peer">ピアサポーター希望</button>
+          <button type="button" data-filter="unanswered">未返信</button>
+          <button type="button" data-filter="gentle">やさしめ希望</button>
+        </div>
+        <div class="post-list" id="roomPosts"></div>
+      </section>
+
+      <section class="view" id="view-post" data-view="post">
+        <button class="text-button" type="button" data-back-to-room>← 部屋に戻る</button>
+        <article id="postDetail"></article>
+      </section>
+
+      <section class="view" id="view-new-post" data-view="new-post">
+        <div class="page-title">
+          <p class="eyebrow">投稿作成</p>
+          <h1>書きたい距離で書く</h1>
+        </div>
+        <form class="composer" id="postForm">
+          <label>
+            <span>部屋</span>
+            <select name="room" id="postRoom"></select>
+          </label>
+          <label>
+            <span>本文</span>
+            <textarea name="body" rows="8" maxlength="2000" placeholder="うまくまとまっていなくても大丈夫です。今の言葉を置いていけます。"></textarea>
+          </label>
+          <fieldset>
+            <legend>投稿ラベル</legend>
+            <div class="choice-grid" id="labelChoices"></div>
+          </fieldset>
+          <fieldset>
+            <legend>返信範囲</legend>
+            <div class="choice-grid" id="replyScopeChoices"></div>
+          </fieldset>
+          <fieldset>
+            <legend>公開範囲</legend>
+            <div class="choice-grid" id="visibilityChoices"></div>
+          </fieldset>
+          <label class="limited-key-field hidden" id="limitedKeyField">
+            <span>限定公開の合言葉</span>
+            <input name="limitedKey" type="text" maxlength="40" placeholder="例: mori2026" />
+          </label>
+          <label>
+            <span>タグ</span>
+            <input name="tags" type="text" placeholder="例: 不安, 眠れない, 仕事" />
+          </label>
+          <p class="form-note">
+            本名、住所、電話番号、学校名、勤務先などの個人情報は書かないでください。
+            自傷や自殺の具体的な方法、準備、薬の量なども書かないでください。
+          </p>
+          <div class="crisis-box hidden" id="crisisBox"></div>
+          <div class="form-actions">
+            <button class="button primary" type="submit">投稿する</button>
+            <button class="button ghost" type="reset">書き直す</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="view-consultation" data-view="consultation">
+        <div class="page-title">
+          <p class="eyebrow">相談窓口</p>
+          <h1>危ない時ほど、サイト内で抱え込まない</h1>
+        </div>
+        <article class="urgent-panel">
+          <h2>今すぐ自分を傷つけそうな時</h2>
+          <p>
+            このサイトでは緊急対応ができません。地域の緊急窓口、医療機関、救急、または近くの人につながってください。
+          </p>
+        </article>
+        <div class="link-list" id="consultationLinks"></div>
+        <article class="info-block">
+          <h2>身近な人に伝える文例</h2>
+          <p>「今ひとりでいるのが危ない感じがします。少しだけ電話かメッセージでつながっていてほしいです。」</p>
+        </article>
+      </section>
+
+      <section class="view" id="view-supporter" data-view="supporter">
+        <div class="page-title">
+          <p class="eyebrow">ピアサポーター画面</p>
+          <h1>優先対応リスト</h1>
+        </div>
+        <div class="supporter-toolbar">
+          <label>
+            <span>自分の状態</span>
+            <select id="supporterStatus">
+              <option value="available">対応可能</option>
+              <option value="resting">休憩中</option>
+              <option value="off_today">本日は対応しない</option>
+            </select>
+          </label>
+          <p>そばにいる。でも、背負いすぎない。</p>
+        </div>
+        <div class="filters" id="supporterTabs">
+          <button type="button" class="active" data-supporter-tab="priority">優先対応</button>
+          <button type="button" data-supporter-tab="peer">ピアサポーター宛</button>
+          <button type="button" data-supporter-tab="concern">心配あり</button>
+          <button type="button" data-supporter-tab="crisis">危機ワード検知</button>
+          <button type="button" data-supporter-tab="unanswered">未返信</button>
+        </div>
+        <div class="post-list" id="supporterPosts"></div>
+      </section>
+
+      <section class="view" id="view-admin" data-view="admin">
+        <div class="page-title">
+          <p class="eyebrow">簡易管理画面</p>
+          <h1>通報・心配・危機検知</h1>
+        </div>
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="filters" id="adminTabs">
+          <button type="button" class="active" data-admin-tab="reports">通報</button>
+          <button type="button" data-admin-tab="concerns">心配</button>
+          <button type="button" data-admin-tab="crisis">危機検知</button>
+          <button type="button" data-admin-tab="hidden">保留・非表示</button>
+        </div>
+        <div class="admin-list" id="adminList"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="app-footer">
+      <span>集まれピアの森 MVP</span>
+      <a href="#rules" data-nav="rules">利用ルール</a>
+      <a href="#consultation" data-nav="consultation">相談窓口</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
